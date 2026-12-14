@@ -75,7 +75,7 @@ Route::group(['middleware' => 'auth:sanctum', 'namespace' => 'Api'], static func
     Route::resource('stage', StageController::class)->only(['index']);
 });
 
-Route::group(['prefix' => 'resource', 'as' => 'api.resource.', 'namespace' => 'Api\Resource'], static function () {
+Route::group(['prefix' => 'resource', 'as' => 'api.resource.', 'namespace' => 'Api\Resource', 'middleware' => [\Illuminate\Session\Middleware\StartSession::class, 'auth:web']], static function () {
     Route::get('course', 'Course\ResourceCourseController@index')->name('course');
     Route::get('grade', 'Grade\ResourceGradeController@index')->name('grade');
     Route::get('school-academic-year', 'SchoolAcademicYear\ResourceSchoolAcademicYearController@index')->name('school-academic-year');
