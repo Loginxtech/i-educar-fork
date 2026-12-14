@@ -196,6 +196,6 @@ class LegacySchoolClassBuilder extends LegacyBuilder
      */
     public function whereDayWeek(string $dayWeek): self
     {
-        return $this->whereRaw("dias_semana && ('{{$dayWeek}}')");
+        return $this->whereRaw('dias_semana && ?', ['{' . preg_replace('/[^0-9,]/', '', $dayWeek) . '}']);
     }
 }
